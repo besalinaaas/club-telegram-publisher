@@ -40,6 +40,7 @@ export class TelegramClient {
       chat_id: binding.chat_id,
       message_thread_id: binding.message_thread_id,
       text,
+      parse_mode: "HTML",
       disable_web_page_preview: true,
     });
   }
@@ -64,6 +65,7 @@ export class TelegramClient {
         { command: "topics", description: "Показать ключи тем" },
         { command: "status", description: "Показать статус публикатора" },
         { command: "alerts", description: "Получать личные уведомления об ошибках" },
+        { command: "preview", description: "Предпросмотр: /preview welcome" },
       ],
     });
   }

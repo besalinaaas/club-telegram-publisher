@@ -3,6 +3,8 @@ export const TOPICS = Object.freeze({
   prompts: "02 • Prompts",
   capcut: "03 • CapCut и монтаж",
   sales: "04 • Продажи через блог",
+  questions: "# Вопрос&Ответ",
+  reels: "# Разбор Reels",
   lives: "05 • Эфиры и записи",
 });
 
@@ -59,7 +61,7 @@ export function splitTelegramText(text, maxLength = 4000) {
 
 export function parseCommand(text) {
   const value = String(text || "").trim();
-  const match = value.match(/^\/(bind|test|topics|status|alerts)(?:@\w+)?(?:\s+([a-z]+))?$/iu);
+  const match = value.match(/^\/(bind|test|topics|status|alerts|preview)(?:@\w+)?(?:\s+([a-z]+))?$/iu);
   if (!match) return null;
   return { name: match[1].toLowerCase(), topicKey: match[2]?.toLowerCase() ?? null };
 }

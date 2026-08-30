@@ -12,6 +12,7 @@ import {
 } from "./core.mjs";
 import * as db from "./database.mjs";
 import { isDefinitiveTelegramFailure, TelegramClient } from "./telegram.mjs";
+import { WELCOME_PREVIEW } from "./previews.mjs";
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(currentDir, "..");
@@ -91,7 +92,7 @@ async function handleCommand(message, command) {
     await reply(message, "Готово. Сюда придут только сообщения об ошибке публикации или неоднозначной доставке.");
     return;
   }
-  const adminOnly = ["bind", "test", "status"];
+  const adminOnly = ["bind", "test", "status", "preview"];
   if (adminOnly.includes(command.name) && !(await isAdministrator(message.chat.id, senderId))) {
     await reply(message, "Эта команда доступна только администратору группы.");
     return;
@@ -105,6 +106,19 @@ async function handleCommand(message, command) {
     const counts = status.counts.length ? status.counts.map((row) => `${row.status}: ${row.count}`).join(", ") : "публикаций ещё нет";
     const bindings = status.bindings.length ? status.bindings.map(bindingLabel).join("\n") : "нет привязанных тем";
     await reply(message, `Публикация: ${config.publishingEnabled ? "ВКЛ" : "ВЫКЛ"}\nЖурнал: ${counts}\n\nПривязки:\n${bindings}`);
+    return;
+  }
+  if (command.name === "preview") {
+    if (command.topicKey !== "welcome") {
+      await reply(message, "Для теста welcome открой нужную тему и отправь: /preview welcome");
+      return;
+    }
+    if (!message.message_thread_id) {
+      await reply(message, "Открой нужную тему форума и повтори там: /preview welcome");
+      return;
+    }
+    await telegram.sendText({ chat_id: String(message.chat.id), message_thread_id: message.message_thread_id }, WELCOME_PREVIEW);
+    await reply(message, "✅ Welcome-предпросмотр опубликован. Проверь текст, выделения и читабельность.");
     return;
   }
   if (!command.topicKey || !TOPICS[command.topicKey]) {

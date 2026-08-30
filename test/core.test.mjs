@@ -34,5 +34,6 @@ test("команды принимают вариант с упоминанием
   assert.deepEqual(parseCommand("/bind@club_publisher daily"), { name: "bind", topicKey: "daily" });
   assert.deepEqual(parseCommand("/status"), { name: "status", topicKey: null });
   assert.deepEqual(parseCommand("/alerts"), { name: "alerts", topicKey: null });
+  assert.deepEqual(parseCommand("/preview welcome"), { name: "preview", topicKey: "welcome" });
   assert.equal(parseCommand("/unknown"), null);
 });
