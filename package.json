@@ -1,0 +1,17 @@
+{
+  "name": "club-telegram-publisher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Автономный публикатор заданий клуба «Блог без штата» в темы Telegram-форума.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.mjs",
+    "test": "node --test test/core.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}
